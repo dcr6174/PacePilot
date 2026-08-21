@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PacePilot</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="assets/icon.svg" alt="" width="38" height="38">
+          <div>
+            <h1>PacePilot</h1>
+            <p>Watch smarter. Finish faster.</p>
+          </div>
+        </div>
+        <button id="openOptions" class="icon-button" title="Open settings" aria-label="Open settings">⚙</button>
+      </header>
+
+      <section id="pageStatus" class="page-status">
+        <span class="status-dot"></span>
+        <span id="statusText">Looking for video…</span>
+      </section>
+
+      <section class="speed-card">
+        <div class="speed-readout">
+          <button id="slower" class="round-button" title="Decrease speed">−</button>
+          <div>
+            <strong id="speedValue">1.00×</strong>
+            <span id="remainingTime">— remaining</span>
+          </div>
+          <button id="faster" class="round-button" title="Increase speed">+</button>
+        </div>
+
+        <input id="speedSlider" type="range" min="0.25" max="4" step="0.05" value="1" aria-label="Playback speed">
+
+        <div class="presets" aria-label="Speed presets">
+          <button data-speed="0.5">0.5×</button>
+          <button data-speed="1">1×</button>
+          <button data-speed="1.5">1.5×</button>
+          <button data-speed="2">2×</button>
+          <button data-speed="3">3×</button>
+          <button data-speed="4">4×</button>
+        </div>
+      </section>
+
+      <section class="transport" aria-label="Playback controls">
+        <button data-action="frame-back" title="Previous frame"><span>▮◀</span><small>Frame</small></button>
+        <button data-action="back" title="Back 10 seconds"><span>↶</span><small>10 sec</small></button>
+        <button id="togglePlay" data-action="play" class="primary-control" title="Play or pause"><span id="playIcon">▶</span><small id="playLabel">Play</small></button>
+        <button data-action="forward" title="Forward 10 seconds"><span>↷</span><small>10 sec</small></button>
+        <button data-action="frame-forward" title="Next frame"><span>▶▮</span><small>Frame</small></button>
+      </section>
+
+      <section class="feature-grid">
+        <button id="loopA" class="feature-button">
+          <span class="feature-icon">A</span>
+          <span><strong>Loop start</strong><small id="loopATime">Not set</small></span>
+        </button>
+        <button id="loopB" class="feature-button">
+          <span class="feature-icon">B</span>
+          <span><strong>Loop end</strong><small id="loopBTime">Not set</small></span>
+        </button>
+        <button id="clearLoop" class="feature-button">
+          <span class="feature-icon">↻</span>
+          <span><strong>Clear loop</strong><small>Remove A–B loop</small></span>
+        </button>
+        <button id="pictureInPicture" class="feature-button">
+          <span class="feature-icon">▣</span>
+          <span><strong>Mini player</strong><small>Picture-in-picture</small></span>
+        </button>
+        <button id="smartSilence" class="feature-button wide">
+          <span class="feature-icon">⚡</span>
+          <span><strong>Smart Silence</strong><small id="silenceStatus">Speed through quiet sections</small></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button id="floatingController" class="feature-button wide">
+          <span class="feature-icon">◫</span>
+          <span><strong>Floating controller</strong><small id="controllerStatus">Show controls over the video</small></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="stats-card">
+        <div>
+          <span>Time saved</span>
+          <strong id="timeSaved">0 min</strong>
+        </div>
+        <div>
+          <span>Videos detected</span>
+          <strong id="videosControlled">0</strong>
+        </div>
+        <button id="resetStats" class="text-button">Reset</button>
+      </section>
+
+      <footer>
+        <span><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>↑/↓</kbd> changes speed</span>
+        <button id="openShortcuts" class="text-button">Shortcuts</button>
+      </footer>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

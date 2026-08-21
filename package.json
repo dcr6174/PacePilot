@@ -1,0 +1,10 @@
+{
+  "name": "pacepilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-first smart video controller for Chrome.",
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "license": "MIT"
+}

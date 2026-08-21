@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PacePilot Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="assets/icon.svg" alt="" width="54" height="54">
+        <div>
+          <h1>PacePilot Settings</h1>
+          <p>Make every video work at your pace.</p>
+        </div>
+      </header>
+
+      <form id="settingsForm">
+        <section>
+          <div class="section-heading">
+            <span>01</span>
+            <div><h2>Playback</h2><p>Choose your everyday speed behaviour.</p></div>
+          </div>
+
+          <label class="field-row">
+            <span><strong>Default speed</strong><small>Used when a website has no saved profile.</small></span>
+            <input id="defaultSpeed" type="number" min="0.25" max="16" step="0.05" required>
+          </label>
+          <label class="field-row">
+            <span><strong>Speed adjustment step</strong><small>Amount changed by +/− buttons and shortcuts.</small></span>
+            <select id="speedStep">
+              <option value="0.05">0.05×</option>
+              <option value="0.1">0.10×</option>
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.50×</option>
+              <option value="1">1.00×</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span><strong>Frame rate</strong><small>Used when stepping backward or forward one frame.</small></span>
+            <select id="frameRate">
+              <option value="24">24 FPS</option>
+              <option value="25">25 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="50">50 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </label>
+          <label class="field-row toggle-row">
+            <span><strong>Remember speed by website</strong><small>For example, keep YouTube at 1.75× and a course site at 1.25×.</small></span>
+            <input id="rememberPerSite" type="checkbox">
+          </label>
+          <label class="field-row toggle-row">
+            <span><strong>Show floating controller</strong><small>Display compact controls over pages containing video.</small></span>
+            <input id="showController" type="checkbox">
+          </label>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <span>02</span>
+            <div><h2>Smart Silence</h2><p>Speed through quiet sections without uploading audio.</p></div>
+          </div>
+
+          <label class="field-row">
+            <span><strong>Quiet-section speed</strong><small>Temporary speed while a quiet section is detected.</small></span>
+            <input id="silenceSpeed" type="number" min="1.25" max="16" step="0.25" required>
+          </label>
+          <label class="field-row">
+            <span><strong>Silence sensitivity</strong><small>Increase if speech is mistaken for silence; decrease if silence is missed.</small></span>
+            <input id="silenceThreshold" type="number" min="0.002" max="0.08" step="0.001" required>
+          </label>
+          <label class="field-row">
+            <span><strong>Silence delay</strong><small>How long audio must remain quiet before acceleration starts.</small></span>
+            <div class="input-suffix"><input id="silenceDelay" type="number" min="100" max="3000" step="50" required><em>ms</em></div>
+          </label>
+
+          <aside>
+            <strong>Compatibility note</strong>
+            <p>Smart Silence uses the browser's local audio stream. DRM-protected or custom players may block this feature; normal speed controls will continue to work.</p>
+          </aside>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <span>03</span>
+            <div><h2>Keyboard shortcuts</h2><p>Control video without leaving the keyboard.</p></div>
+          </div>
+          <div class="shortcut-grid">
+            <div><kbd>Alt</kbd><b>+</b><kbd>Shift</kbd><b>+</b><kbd>↑</kbd><span>Faster</span></div>
+            <div><kbd>Alt</kbd><b>+</b><kbd>Shift</kbd><b>+</b><kbd>↓</kbd><span>Slower</span></div>
+            <div><kbd>Alt</kbd><b>+</b><kbd>Shift</kbd><b>+</b><kbd>0</kbd><span>Reset to 1×</span></div>
+            <div><kbd>Alt</kbd><b>+</b><kbd>Shift</kbd><b>+</b><kbd>V</kbd><span>Toggle controller</span></div>
+          </div>
+          <button id="customizeShortcuts" class="secondary-button" type="button">Customize Chrome shortcuts</button>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <span>04</span>
+            <div><h2>Data</h2><p>PacePilot stores settings and statistics in your browser.</p></div>
+          </div>
+          <div class="button-row">
+            <button id="clearProfiles" class="secondary-button" type="button">Clear website speed profiles</button>
+            <button id="clearStats" class="danger-button" type="button">Reset statistics</button>
+          </div>
+        </section>
+
+        <div class="save-bar">
+          <span id="saveStatus" role="status" aria-live="polite">Settings are saved locally in Chrome.</span>
+          <button class="primary-button" type="submit">Save settings</button>
+        </div>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
