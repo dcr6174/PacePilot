@@ -10,33 +10,36 @@
     <main class="app">
       <header class="header">
         <div class="brand">
-          <img src="assets/icon.svg" alt="" width="38" height="38">
-          <div>
-            <h1>PacePilot</h1>
-            <p>Watch smarter. Finish faster.</p>
-          </div>
+          <img src="assets/icon.svg" alt="" width="28" height="28">
+          <h1>PacePilot</h1>
         </div>
-        <button id="openOptions" class="icon-button" title="Open settings" aria-label="Open settings">⚙</button>
+        <button id="openOptions" class="icon-button" title="Settings" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
       </header>
 
-      <section id="pageStatus" class="page-status">
-        <span class="status-dot"></span>
-        <span id="statusText">Looking for video…</span>
+      <section id="pageStatus" class="page-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Looking for a video…</span>
       </section>
 
-      <section class="speed-card">
+      <section class="speed-card" aria-label="Playback speed">
         <div class="speed-readout">
-          <button id="slower" class="round-button" title="Decrease speed">−</button>
-          <div>
+          <button id="slower" class="round-button" title="Slower (Alt+Shift+↓)" aria-label="Decrease speed">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+          </button>
+          <div class="speed-value">
             <strong id="speedValue">1.00×</strong>
             <span id="remainingTime">— remaining</span>
           </div>
-          <button id="faster" class="round-button" title="Increase speed">+</button>
+          <button id="faster" class="round-button" title="Faster (Alt+Shift+↑)" aria-label="Increase speed">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>
+          </button>
         </div>
 
         <input id="speedSlider" type="range" min="0.25" max="4" step="0.05" value="1" aria-label="Playback speed">
 
-        <div class="presets" aria-label="Speed presets">
+        <div class="presets" role="group" aria-label="Speed presets">
           <button data-speed="0.5">0.5×</button>
           <button data-speed="1">1×</button>
           <button data-speed="1.5">1.5×</button>
@@ -47,43 +50,63 @@
       </section>
 
       <section class="transport" aria-label="Playback controls">
-        <button data-action="frame-back" title="Previous frame"><span>▮◀</span><small>Frame</small></button>
-        <button data-action="back" title="Back 10 seconds"><span>↶</span><small>10 sec</small></button>
-        <button id="togglePlay" data-action="play" class="primary-control" title="Play or pause"><span id="playIcon">▶</span><small id="playLabel">Play</small></button>
-        <button data-action="forward" title="Forward 10 seconds"><span>↷</span><small>10 sec</small></button>
-        <button data-action="frame-forward" title="Next frame"><span>▶▮</span><small>Frame</small></button>
-      </section>
-
-      <section class="feature-grid">
-        <button id="loopA" class="feature-button">
-          <span class="feature-icon">A</span>
-          <span><strong>Loop start</strong><small id="loopATime">Not set</small></span>
+        <button data-action="frame-back" title="Previous frame" aria-label="Previous frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="M18 6 9 12l9 6z" fill="currentColor"/></svg><small>Frame</small>
         </button>
-        <button id="loopB" class="feature-button">
-          <span class="feature-icon">B</span>
-          <span><strong>Loop end</strong><small id="loopBTime">Not set</small></span>
+        <button data-action="back" title="Back 10 seconds" aria-label="Back 10 seconds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg><small>10 s</small>
         </button>
-        <button id="clearLoop" class="feature-button">
-          <span class="feature-icon">↻</span>
-          <span><strong>Clear loop</strong><small>Remove A–B loop</small></span>
+        <button id="togglePlay" data-action="play" class="primary-control" title="Play or pause" aria-label="Play or pause">
+          <span id="playIcon" data-state="paused" aria-hidden="true">
+            <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24"><path d="M8 5h2.5v14H8zM13.5 5H16v14h-2.5z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <small id="playLabel" class="sr-only">Play</small>
         </button>
-        <button id="pictureInPicture" class="feature-button">
-          <span class="feature-icon">▣</span>
-          <span><strong>Mini player</strong><small>Picture-in-picture</small></span>
+        <button data-action="forward" title="Forward 10 seconds" aria-label="Forward 10 seconds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.6"/><path d="M20 4v4.6h-4.6"/></svg><small>10 s</small>
         </button>
-        <button id="smartSilence" class="feature-button wide">
-          <span class="feature-icon">⚡</span>
-          <span><strong>Smart Silence</strong><small id="silenceStatus">Speed through quiet sections</small></span>
-          <span class="switch" aria-hidden="true"></span>
-        </button>
-        <button id="floatingController" class="feature-button wide">
-          <span class="feature-icon">◫</span>
-          <span><strong>Floating controller</strong><small id="controllerStatus">Show controls over the video</small></span>
-          <span class="switch" aria-hidden="true"></span>
+        <button data-action="frame-forward" title="Next frame" aria-label="Next frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z" fill="currentColor"/></svg><small>Frame</small>
         </button>
       </section>
 
-      <section class="stats-card">
+      <div class="feature-grid">
+        <section class="group" aria-labelledby="loopTitle">
+          <h2 id="loopTitle">A–B loop</h2>
+          <div class="loop-row">
+            <button id="loopA" class="loop-button" title="Set loop start at the current time">
+              <span class="loop-tag">A</span><span><strong>Start</strong><small id="loopATime">Not set</small></span>
+            </button>
+            <button id="loopB" class="loop-button" title="Set loop end at the current time">
+              <span class="loop-tag">B</span><span><strong>End</strong><small id="loopBTime">Not set</small></span>
+            </button>
+            <button id="clearLoop" class="loop-clear" title="Clear the A–B loop" aria-label="Clear loop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="group list" aria-label="More controls">
+          <button id="smartSilence" class="feature-button" role="switch" aria-checked="false">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2l2-5 3 10 3-8 2 3h4"/></svg></span>
+            <span class="feature-text"><strong>Smart Silence</strong><small id="silenceStatus">Speed through quiet sections</small></span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+          <button id="floatingController" class="feature-button" role="switch" aria-checked="false">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15h10"/></svg></span>
+            <span class="feature-text"><strong>Floating controller</strong><small id="controllerStatus">Show controls over the video</small></span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+          <button id="pictureInPicture" class="feature-button">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="6" height="5" rx="1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="feature-text"><strong>Mini player</strong><small>Picture-in-picture</small></span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </section>
+      </div>
+
+      <section class="stats-card" aria-label="Statistics">
         <div>
           <span>Time saved</span>
           <strong id="timeSaved">0 min</strong>
@@ -96,7 +119,7 @@
       </section>
 
       <footer>
-        <span><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>↑/↓</kbd> changes speed</span>
+        <span class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private. Nothing leaves your browser.</span>
         <button id="openShortcuts" class="text-button">Shortcuts</button>
       </footer>
 
