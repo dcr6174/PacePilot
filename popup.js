@@ -92,7 +92,7 @@ async function refreshStatus() {
     currentStatus = response;
     renderStatus(response);
   } catch {
-    renderUnavailable("Open a normal webpage with an HTML5 video");
+    renderUnavailable("Open a page with a video to start");
   }
 }
 
@@ -100,8 +100,8 @@ function renderStatus(status) {
   const hasVideo = Boolean(status.hasVideo);
   elements.pageStatus.className = `page-status ${hasVideo ? "ready" : "error"}`;
   elements.statusText.textContent = hasVideo
-    ? `${status.videoCount} video${status.videoCount === 1 ? "" : "s"} detected on ${status.host}`
-    : `No HTML5 video detected on ${status.host}`;
+    ? `${status.videoCount} video${status.videoCount === 1 ? "" : "s"} on ${status.host}`
+    : `No video found on ${status.host}`;
 
   elements.speedValue.textContent = `${Number(status.speed || 1).toFixed(2)}×`;
   if (Number(status.speed) <= 4) elements.speedSlider.value = status.speed;
@@ -109,7 +109,7 @@ function renderStatus(status) {
     ? `${formatDuration(Math.max(0, status.duration - status.currentTime) / Math.max(status.actualSpeed, 0.25))} remaining`
     : "— remaining";
 
-  elements.playIcon.textContent = status.paused ? "▶" : "Ⅱ";
+  elements.playIcon.dataset.state = status.paused ? "paused" : "playing";
   elements.playLabel.textContent = status.paused ? "Play" : "Pause";
   elements.loopATime.textContent = status.loopA === null ? "Not set" : formatClock(status.loopA);
   elements.loopBTime.textContent = status.loopB === null ? "Not set" : formatClock(status.loopB);
@@ -117,6 +117,7 @@ function renderStatus(status) {
   elements.loopB.classList.toggle("active", status.loopB !== null);
 
   elements.smartSilence.classList.toggle("active", status.silenceEnabled);
+  elements.smartSilence.setAttribute("aria-checked", String(Boolean(status.silenceEnabled)));
   elements.silenceStatus.textContent = status.silenceBoosting
     ? "Quiet section: accelerating now"
     : status.silenceEnabled
@@ -124,6 +125,7 @@ function renderStatus(status) {
       : status.silenceError || "Speed through quiet sections";
 
   elements.floatingController.classList.toggle("active", status.controllerVisible);
+  elements.floatingController.setAttribute("aria-checked", String(Boolean(status.controllerVisible)));
   elements.controllerStatus.textContent = status.controllerVisible ? "Visible over the webpage" : "Hidden on this webpage";
 
   document.querySelectorAll(".transport button, .feature-grid button:not(#floatingController), #slower, #faster, .presets button").forEach((button) => {
