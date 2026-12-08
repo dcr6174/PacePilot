@@ -459,30 +459,36 @@
     root.innerHTML = `
       <style>
         :host { all: initial; }
-        .panel { display:flex; align-items:center; gap:5px; padding:7px; color:#f8fafc; background:rgba(15,23,42,.96); border:1px solid rgba(148,163,184,.28); border-radius:14px; box-shadow:0 14px 38px rgba(2,6,23,.42); font:600 12px/1.2 Inter,ui-sans-serif,system-ui,sans-serif; backdrop-filter:blur(12px); user-select:none; }
-        button { display:grid; place-items:center; min-width:30px; height:30px; padding:0 8px; color:#e2e8f0; background:#1e293b; border:1px solid #334155; border-radius:9px; font:inherit; cursor:pointer; }
-        button:hover { color:white; background:#334155; border-color:#64748b; }
-        button.active { color:white; background:#7c3aed; border-color:#8b5cf6; }
-        .speed { min-width:52px; color:white; background:linear-gradient(135deg,#7c3aed,#2563eb); border-color:transparent; font-variant-numeric:tabular-nums; }
-        .drag { padding:0 3px; color:#94a3b8; cursor:grab; font-size:16px; }
+        .panel { display:flex; flex-wrap:wrap; align-items:center; gap:4px; max-width:calc(100vw - 40px); box-sizing:border-box; padding:6px; color:#ededf3; background:rgba(22,22,28,.94); border:1px solid rgba(255,255,255,.10); border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.38); font:500 13px/1.2 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; user-select:none; }
+        button { display:grid; place-items:center; min-width:32px; height:32px; padding:0 8px; color:#d6d6e0; background:transparent; border:0; border-radius:8px; font:inherit; cursor:pointer; transition:background .15s ease-out,color .15s ease-out; }
+        button:hover { color:#fff; background:rgba(255,255,255,.10); }
+        button:focus-visible { outline:2px solid #a593ff; outline-offset:1px; }
+        button.active { color:#16122a; background:#a593ff; }
+        .speed { min-width:58px; color:#fff; background:rgba(165,147,255,.18); font-weight:650; font-variant-numeric:tabular-nums; }
+        .speed:hover { background:rgba(165,147,255,.28); }
+        svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+        .drag { display:grid; place-items:center; width:20px; height:32px; color:#8f8f9d; cursor:grab; }
         .drag:active { cursor:grabbing; }
-        .time { min-width:52px; padding:0 4px; color:#94a3b8; text-align:center; font-variant-numeric:tabular-nums; }
-        .close { min-width:26px; width:26px; color:#94a3b8; background:transparent; border-color:transparent; }
-        .divider { width:1px; height:20px; background:#334155; }
+        .drag svg { width:14px; height:14px; fill:currentColor; stroke:none; }
+        .time { min-width:52px; padding:0 6px; color:#ababb8; text-align:center; font-variant-numeric:tabular-nums; }
+        .close { min-width:28px; width:28px; color:#8f8f9d; }
+        .divider { width:1px; height:20px; margin:0 2px; background:rgba(255,255,255,.12); }
+        @media (prefers-reduced-motion: reduce) { button { transition:none; } }
       </style>
       <div class="panel" role="toolbar" aria-label="PacePilot video controls">
-        <span class="drag" title="Drag PacePilot">⋮⋮</span>
-        <button data-action="slower" title="Slower (Alt+Shift+Down)">−</button>
-        <button class="speed" data-action="reset" title="Reset to 1×">1.00×</button>
-        <button data-action="faster" title="Faster (Alt+Shift+Up)">+</button>
+        <span class="drag" title="Drag to move"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+        <button data-action="slower" title="Slower (Alt+Shift+Down)" aria-label="Slower">−</button>
+        <button class="speed" data-action="reset" title="Reset to 1×" aria-label="Current speed. Reset to 1×">1.00×</button>
+        <button data-action="faster" title="Faster (Alt+Shift+Up)" aria-label="Faster">+</button>
         <span class="divider"></span>
-        <button data-action="loop-a" title="Set loop start">A</button>
-        <button data-action="loop-b" title="Set loop end">B</button>
-        <button data-action="clear-loop" title="Clear loop">↻</button>
-        <button data-action="silence" title="Accelerate quiet sections">S</button>
-        <button data-action="pip" title="Picture in picture">PiP</button>
-        <span class="time">--:--</span>
-        <button class="close" data-action="close" title="Hide controller">×</button>
+        <button data-action="loop-a" title="Set loop start" aria-label="Set loop start">A</button>
+        <button data-action="loop-b" title="Set loop end" aria-label="Set loop end">B</button>
+        <button data-action="clear-loop" title="Clear loop" aria-label="Clear loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg></button>
+        <button data-action="silence" title="Smart Silence: speed through quiet sections" aria-label="Smart Silence">S</button>
+        <button data-action="pip" title="Picture in picture" aria-label="Picture in picture">PiP</button>
+        <span class="divider"></span>
+        <span class="time" title="Time remaining at this speed">--:--</span>
+        <button class="close" data-action="close" title="Hide controller (Alt+Shift+V)" aria-label="Hide controller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>`;
 
     root.querySelector(".panel").addEventListener("click", async (event) => {

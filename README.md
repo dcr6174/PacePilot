@@ -13,6 +13,12 @@
 
 > PacePilot controls standard HTML5 video on websites such as video platforms, learning portals, news sites, and embedded media pages. It stores settings locally and never uploads browsing or audio data.
 
+## Screenshots
+
+| Popup | Settings | Floating controller |
+|---|---|---|
+| ![PacePilot popup](docs/screenshots/popup-light.png) | ![PacePilot settings](docs/screenshots/options-dark.png) | ![Floating controller on a video page](docs/screenshots/floating-controller.png) |
+
 ## Highlights
 
 - Change playback speed from **0.25× to 16×**
