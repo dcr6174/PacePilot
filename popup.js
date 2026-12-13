@@ -103,8 +103,10 @@ function renderStatus(status) {
     ? `${status.videoCount} video${status.videoCount === 1 ? "" : "s"} on ${status.host}`
     : `No video found on ${status.host}`;
 
-  elements.speedValue.textContent = `${Number(status.speed || 1).toFixed(2)}×`;
-  if (Number(status.speed) <= 4) elements.speedSlider.value = status.speed;
+  if (!elements.speedSlider.matches(":active")) {
+    elements.speedValue.textContent = `${Number(status.speed || 1).toFixed(2)}×`;
+    elements.speedSlider.value = String(status.speed || 1);
+  }
   elements.remainingTime.textContent = status.hasVideo && status.duration
     ? `${formatDuration(Math.max(0, status.duration - status.currentTime) / Math.max(status.actualSpeed, 0.25))} remaining`
     : "— remaining";
@@ -131,6 +133,7 @@ function renderStatus(status) {
   document.querySelectorAll(".transport button, .feature-grid button:not(#floatingController), #slower, #faster, .presets button").forEach((button) => {
     button.disabled = !hasVideo;
   });
+  elements.floatingController.disabled = false;
   elements.speedSlider.disabled = !hasVideo;
   document.querySelectorAll("[data-speed]").forEach((button) => {
     button.classList.toggle("active", Number(button.dataset.speed) === Number(status.speed));

@@ -1,8 +1,8 @@
 <div align="center">
   <img src="assets/icon.svg" width="92" height="92" alt="PacePilot logo">
   <h1>PacePilot</h1>
-  <p><strong>Watch smarter. Finish faster.</strong></p>
-  <p>A polished, privacy-first video speed controller for Google Chrome.</p>
+  <p><strong>Control video speed and repeat a section in Chrome.</strong></p>
+  <p>Start a video, open PacePilot and choose 1.5×. Select 1× to return to normal speed. The slider follows speeds from 0.25× to 16×, including speeds set with shortcuts.</p>
 
   [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
   [![Validate extension](https://github.com/dcr6174/PacePilot/actions/workflows/validate.yml/badge.svg)](https://github.com/dcr6174/PacePilot/actions/workflows/validate.yml)
